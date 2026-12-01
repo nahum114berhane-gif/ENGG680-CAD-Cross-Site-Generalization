@@ -26,7 +26,7 @@ src/
 README.md
 ```
 
-When the notebook runs, it creates a `results` folder with the output tables (for example `performance.csv`, `feature_importance.csv`, `hospital_summary.csv`, `missingness_all_features.csv`) and the figures used in the report.
+When the notebook runs, it creates a `results` folder with the output tables (for example `performance.csv`, `feature_importance.csv`, `hospital_summary.csv`, `missingness_all_features.csv`). Figures are displayed in the notebook.
 
 ## How to Run
 
@@ -67,7 +67,7 @@ Four feature tiers:
 | +ecg | accessible tier + resting ECG |
 | full | accessible tier + resting ECG, maximum heart rate, exercise-induced angina, ST depression |
 
-`slope`, `ca` and `thal` were excluded because they are largely missing at the external hospitals and require imaging.
+`slope`, `ca` and `thal` were excluded because they are largely missing at the external hospitals; `ca` and `thal` also require imaging.
 
 ## Evaluation
 
@@ -81,7 +81,7 @@ Four feature tiers:
 ## Main Findings
 
 - **Ranking (AUC):** about 0.84 at Hungary (no loss compared with internal validation), 0.70–0.72 at Long Beach (a drop of about 0.12–0.14), and 0.77–0.81 at Switzerland (very wide intervals, because only 8 patients there did not have CAD).
-- **Risk estimates (calibration):** predicted risks stayed close to Cleveland's CAD rate (46%), so the models under-estimated risk at Long Beach (0.66 predicted vs. 0.745 observed) and Switzerland (0.67 vs. 0.935). They would need recalibration before use at a new hospital.
+- **Risk estimates (calibration):** predicted risks rose only partly with each hospital's CAD rate, so the models under-estimated risk at Long Beach (0.66 predicted vs. 0.745 observed) and Switzerland (0.67 vs. 0.935). They would need recalibration before use at a new hospital.
 - **Adding a second training hospital (A2)** changed AUC by no more than about 0.03 and did not fix the calibration problem.
 - **Model choice:** the three models were within about 0.04 AUC of each other, with overlapping confidence intervals, so more complex models did not clearly outperform Logistic Regression.
 - **Features:** chest-pain type was the most important accessible-tier feature at every hospital. Adding exercise-test variables gave only small gains.
