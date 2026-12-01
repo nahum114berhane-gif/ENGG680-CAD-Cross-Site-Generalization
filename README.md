@@ -76,7 +76,7 @@ The models generalized differently across hospitals.
 
 The repository contains:
 
-- Jupyter notebook used for the complete analysis
+- Google Collab used for the complete analysis
 - Cleveland dataset
 - Hungary dataset
 - Switzerland dataset
